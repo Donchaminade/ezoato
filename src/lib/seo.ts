@@ -7,19 +7,32 @@ export function canonicalUrl(path: string) {
   return `${SITE_URL}${clean}`;
 }
 
-export function pageHead(opts: { path: string; title: string; description: string; noindex?: boolean }) {
+export function pageHead(opts: {
+  path: string;
+  title: string;
+  description: string;
+  noindex?: boolean;
+  image?: string;
+  /** Objets JSON-LD (schema.org) injectés dans <head> */
+  jsonLd?: Array<Record<string, unknown>>;
+}) {
   const url = canonicalUrl(opts.path);
+  const image = opts.image ?? OG_IMAGE;
   const meta: Array<Record<string, string>> = [
     { title: opts.title },
     { name: "description", content: opts.description },
     { property: "og:title", content: opts.title },
     { property: "og:description", content: opts.description },
     { property: "og:url", content: url },
-    { property: "og:image", content: OG_IMAGE },
+    { property: "og:image", content: image },
     { name: "twitter:title", content: opts.title },
     { name: "twitter:description", content: opts.description },
-    { name: "twitter:image", content: OG_IMAGE },
+    { name: "twitter:image", content: image },
   ];
   if (opts.noindex) meta.push({ name: "robots", content: "noindex, follow" });
-  return { meta, links: [{ rel: "canonical", href: url }] };
+  const scripts = (opts.jsonLd ?? []).map((d) => ({
+    type: "application/ld+json",
+    children: JSON.stringify(d),
+  }));
+  return { meta, links: [{ rel: "canonical", href: url }], ...(scripts.length ? { scripts } : {}) };
 }

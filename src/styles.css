@@ -601,3 +601,41 @@
     display: none !important;
   }
 }
+
+/* ---------- Vitrine : animations sobres (aucun dégradé, aucun halo) ---------- */
+@keyframes vitrine-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes vitrine-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes vitrine-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes vitrine-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.vitrine-rise { opacity: 0; animation: vitrine-rise 0.45s ease-out forwards; }
+.vitrine-fade { animation: vitrine-fade 0.3s ease-out; }
+.vitrine-progress { animation-name: vitrine-progress; animation-timing-function: linear; animation-fill-mode: forwards; }
+
+.vitrine-marquee-track { animation: vitrine-marquee 55s linear infinite; }
+.vitrine-marquee:hover .vitrine-marquee-track,
+.vitrine-marquee:focus-within .vitrine-marquee-track,
+.vitrine-marquee[data-paused="true"] .vitrine-marquee-track { animation-play-state: paused; }
+
+.vitrine-logo { filter: grayscale(1); opacity: 0.85; transition: filter 0.2s ease, opacity 0.2s ease; }
+li:hover > .vitrine-logo { filter: none; opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .vitrine-rise { opacity: 1; animation: none; }
+  .vitrine-fade, .vitrine-progress { animation: none; }
+  .vitrine-marquee { overflow: visible; }
+  .vitrine-marquee-track { animation: none; width: auto; flex-wrap: wrap; justify-content: center; padding-inline: 1rem; }
+  .vitrine-marquee-dup, .vitrine-marquee-control { display: none; }
+}
